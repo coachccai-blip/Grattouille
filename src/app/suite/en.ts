@@ -65,6 +65,9 @@ export const EN_ECRANS: Record<string, string> = {
   // --- Les Souvenirs : la liste (src/screens/souvenirs/Souvenirs.tsx)
   "Ce que tu as vécu à Grattouille, et ce que les maîtres des lieux veulent bien te raconter.":
     "What you have lived through in Grattouille, and what the hosts are willing to tell you.",
+  "Le début de l'histoire": "The beginning",
+  "Le bateau du matin": "The morning boat",
+  "Le matin où tu as débarqué, sans un sou.": "The morning you stepped ashore, without a penny.",
   "Les fins de l'histoire": "The endings",
   "Huit as de cœur": "Eight aces of hearts",
   "Le jour où Gaspard t'a remis les clés.": "The day Gaspard handed you the keys.",

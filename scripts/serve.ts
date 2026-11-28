@@ -26,6 +26,8 @@ const TYPES: Record<string, string> = {
   ".webmanifest": "application/manifest+json; charset=utf-8",
   ".svg": "image/svg+xml",
   ".png": "image/png",
+  ".jpg": "image/jpeg",
+  ".mp4": "video/mp4",
   ".ico": "image/x-icon",
   ".woff2": "font/woff2",
 };
@@ -76,6 +78,23 @@ const server = createServer(async (req, res) => {
     res.setHeader("referrer-policy", "no-referrer");
     res.setHeader("x-frame-options", "DENY");
     res.setHeader("cache-control", path.startsWith("/assets/") ? "public, max-age=31536000, immutable" : "public, max-age=0, must-revalidate");
+    // Par morceaux, comme Netlify : une vidéo s'y lit et s'y avance sans tout télécharger.
+    res.setHeader("accept-ranges", "bytes");
+    const range = /^bytes=(\d*)-(\d*)$/.exec(req.headers.range ?? "");
+    if (range && (range[1] || range[2])) {
+      const start = range[1] ? Number(range[1]) : Math.max(0, body.length - Number(range[2]));
+      const end = range[1] && range[2] ? Math.min(Number(range[2]), body.length - 1) : body.length - 1;
+      if (start >= body.length || start > end) {
+        res.statusCode = 416;
+        res.setHeader("content-range", `bytes */${body.length}`);
+        res.end();
+        return;
+      }
+      res.statusCode = 206;
+      res.setHeader("content-range", `bytes ${start}-${end}/${body.length}`);
+      res.end(body.subarray(start, end + 1));
+      return;
+    }
     res.end(body);
   } catch {
     res.statusCode = 404;

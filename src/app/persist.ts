@@ -31,6 +31,8 @@ export interface Settings {
   medailles: MedaillesVues;
   /** Les histoires des hôtes déjà regardées dans les Souvenirs (src/app/store.ts), sous la même forme : « lieu », ou « lieu+ » avec son dernier temps. */
   histoires: MedaillesVues;
+  /** La cinématique d'arrivée (la vidéo d'introduction) a déjà été proposée sur cet appareil. */
+  intro: boolean;
 }
 
 /** Les médailles qu'un compte a déjà regardées sur cet appareil : « famille:rang ». */
@@ -50,6 +52,7 @@ export const DEFAULT_SETTINGS: Settings = {
   codeNote: false,
   medailles: { joueur: "", vues: [] },
   histoires: { joueur: "", vues: [] },
+  intro: false,
 };
 
 function read<T>(key: string): T | null {
@@ -100,6 +103,8 @@ export function loadSettings(): Settings {
     medailles: readMedailles(s.medailles),
     // Des réglages enregistrés avant les Souvenirs non plus : aucune histoire n'a encore été regardée.
     histoires: readMedailles(s.histoires),
+    // Des réglages d'avant la vidéo d'introduction : elle n'a pas encore été proposée.
+    intro: s.intro === true,
   };
 }
 

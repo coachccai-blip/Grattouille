@@ -585,6 +585,43 @@ faut passer le maximum à 500 tickets. »
   ne montrent rien de nouveau ; dix-huit écrans existants restent identiques, au pixel
   près, à ceux de la 2.1 d'origine. Le premier chargement reste sous les 300 Ko.
 
+## 0 septies. La cinématique d'arrivée
+
+Le propriétaire a déposé dans le dépôt une vidéo d'introduction (`Intro-12MB.mp4`, une
+minute, sur la branche principale) : un renard débarque du bateau du matin à
+Grattouille-les-Bains et trouve un ticket par terre. Il la veut avant de créer son compte
+ou de se connecter, et à revoir dans les Souvenirs.
+
+- **La vidéo** est servie telle quelle par Netlify : `public/intro.mp4`, avec son affiche
+  `public/intro-affiche.jpg`. C'est le seul fichier image ou son du jeu qui ne soit pas
+  dessiné ou synthétisé dans le code : c'est le propriétaire qui l'a fournie.
+- **Recadrée, rien d'autre.** Le fichier déposé faisait 720 × 576 : une image verticale au
+  milieu de deux grandes bandes noires, qui aurait paru minuscule sur un téléphone. Elle
+  est recadrée sur sa partie utile (324 × 576, sans rien couper de l'image), réencodée en
+  haute qualité, et son index est placé en tête pour que la lecture commence avant la fin
+  du téléchargement. La bande-son est recopiée telle quelle. 7 Mo au lieu de 13.
+- **Avant le compte.** À la toute première visite, elle se propose d'elle-même, avant
+  l'écran d'accueil. Un téléphone ne lance pas une vidéo sonore sans un geste : si elle ne
+  part pas seule, un grand bouton « Regarder » attend le premier appui. Toucher l'image la
+  met en pause ; « Passer » est toujours là ; sa fin, ou Échap, la referme. Elle ne se
+  propose plus ensuite (retenu dans les réglages de l'appareil : pas de nouvelle clé), et
+  l'écran d'accueil garde un lien « Revoir l'arrivée au port ».
+- **Dans les Souvenirs**, une rubrique « Le début de l'histoire » : « Le bateau du matin »,
+  toujours là, pour tout le monde. Les joueurs déjà inscrits ne passent plus par l'accueil :
+  c'est là qu'ils la découvrent.
+- **Elle ne dit rien au serveur.** La musique d'ambiance se tait pendant la vidéo ; le
+  réglage « Son » coupé, elle se joue muette. Sans réseau, elle n'arrive pas : on le dit
+  (« Continuer sans la vidéo »).
+- **Le poids** : le lecteur est un petit morceau chargé à la demande (1 Ko) ; la vidéo
+  n'est téléchargée que si on la regarde. Le premier chargement reste sous les 300 Ko.
+- **Vérifié** : des tests (la vidéo publiée et lisible en flux, le réglage, l'ouverture et
+  la fermeture, la musique qui se tait, le câblage) ; à l'écran, en français et en anglais
+  à 320, 360 et 390 px : la première visite, la lecture, la pause, « Passer », le
+  rechargement qui ne la repropose pas, le lien de l'accueil, la fin de la vidéo, les
+  Souvenirs, Échap, la vidéo absente, et un navigateur qui refuse la lecture automatique.
+  Le petit serveur local (`npm run serve`) sert désormais les fichiers par morceaux, comme
+  Netlify, pour qu'on puisse y avancer dans une vidéo.
+
 ## 1. Déploiement (jalon 0)
 
 **Voie retenue : la voie B d'abord (déposer le projet entier sur Netlify), la voie A

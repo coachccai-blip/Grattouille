@@ -19,7 +19,7 @@ import type { ThemeId } from "./themes";
 type Jeu = ReturnType<typeof useGame.getState>;
 
 /** Ce que la régie regarde du jeu. */
-export type Vue = Pick<Jeu, "phase" | "welcome" | "ending" | "trueEnding" | "openings" | "player" | "revealed">;
+export type Vue = Pick<Jeu, "phase" | "welcome" | "ending" | "trueEnding" | "openings" | "player" | "revealed"> & Partial<Pick<Jeu, "intro">>;
 
 /** Ce que la musique doit faire : quel thème (`null` : le silence), à quel niveau, et sur quel écran. */
 export interface Scene {
@@ -45,6 +45,8 @@ function ticketEnCours(tickets: readonly PendingTicket[], jeu: Vue): PendingTick
 
 /** La scène qui convient à cet instant du jeu. */
 export function sceneDe(jeu: Vue, stack: readonly Screen[], index: number): Scene {
+  // La vidéo d'introduction a sa propre bande-son : la musique se tait.
+  if (jeu.intro) return { theme: null, niveau: 1, ecran: "intro" };
   if (jeu.phase === "bienvenue") return { theme: "ville", niveau: 1, ecran: "bienvenue" };
   if (jeu.phase !== "jeu") return { theme: null, niveau: 1, ecran: jeu.phase };
   const { base, baseIndex } = resolveScreens(stack, index);

@@ -2,6 +2,7 @@
 // lieux veulent bien lui raconter. C'est le second rayon de la section Trophées, qu'on ouvre
 // depuis le Domaine : on passe des médailles aux souvenirs par le sélecteur du haut.
 //
+// - Le début : la cinématique d'arrivée (la vidéo du bateau du matin), toujours là.
 // - Les deux fins, à revoir une fois vues. Avant, un mystère : on ne dit pas ce qu'elles sont,
 //   et la deuxième ne se devine qu'après la première.
 // - Les huit maîtres des lieux, dans l'ordre de la Promenade. Le défi d'un hôte, au poker, se
@@ -21,7 +22,7 @@ import type { PlaceDef, PlayerState } from "../../../shared/types";
 import { FIN, hostName } from "../../app/dialogues";
 import { capitalize } from "../../app/helpers";
 import { nav } from "../../app/nav";
-import { replayMemory, storiesSeen, useGame } from "../../app/store";
+import { openIntro, replayMemory, storiesSeen, useGame } from "../../app/store";
 import { HISTOIRES } from "../../app/suite/histoires";
 import { t } from "../../app/suite/mots";
 import { Illustration, Portrait } from "../../art/Illustration";
@@ -166,6 +167,23 @@ export function Souvenirs() {
       <p className="souvenirs__chapeau">
         {t("Ce que tu as vécu à Grattouille, et ce que les maîtres des lieux veulent bien te raconter.")}
       </p>
+
+      {/* Le début : le matin où l'on a débarqué. Tout le monde l'a vécu, il est toujours là. */}
+      <section className="rubrique" aria-labelledby="souvenirs-debut">
+        <h2 className="rubrique__titre" id="souvenirs-debut">{t("Le début de l'histoire")}</h2>
+        <ul className="souvenirs__liste">
+          <li>
+            <Rejouer
+              image={<span className="souvenir__image souvenir__image--video"><img src="/intro-affiche.jpg" alt="" /></span>}
+              titre={t("Le bateau du matin")}
+              sous={t("Le matin où tu as débarqué, sans un sou.")}
+              action={t("Revoir")}
+              lu={t("Revoir : {titre}", { titre: t("Le bateau du matin") })}
+              onClick={openIntro}
+            />
+          </li>
+        </ul>
+      </section>
 
       <section className="rubrique" aria-labelledby="souvenirs-fins">
         <h2 className="rubrique__titre" id="souvenirs-fins">{t("Les fins de l'histoire")}</h2>

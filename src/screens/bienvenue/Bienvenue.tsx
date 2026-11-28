@@ -3,10 +3,10 @@
 // Le premier écran porte l'accroche du récit, et un choix de langue discret : on peut
 // passer à l'anglais avant même d'avoir un compte.
 
-import { useState, type FormEvent } from "react";
+import { useEffect, useState, type FormEvent } from "react";
 import { SPECIES, formatCode, normalizeCode, validatePseudo } from "../../../shared/rules";
 import { ApiFailure } from "../../app/api";
-import { failureText, login, patchSettings, signup, useGame } from "../../app/store";
+import { failureText, login, openIntro, patchSettings, signup, useGame } from "../../app/store";
 import { Avatar } from "../../art/Avatar";
 import { Illustration } from "../../art/Illustration";
 import { playClick, playRefuse } from "../../fx/audio";
@@ -52,6 +52,11 @@ export function Bienvenue() {
   // Revenu d'un formulaire : l'affiche rentre par la gauche, comme on revient en arrière.
   const [revenu, setRevenu] = useState(false);
   const sandbox = useGame((s) => s.sandbox);
+  const introVue = useGame((s) => s.settings.intro);
+  // À la toute première visite, la cinématique d'arrivée passe avant tout le reste.
+  useEffect(() => {
+    if (!introVue) openIntro();
+  }, [introVue]);
   const back = () => {
     setRevenu(true);
     setStep("accueil");
@@ -72,6 +77,7 @@ export function Bienvenue() {
       <div className="bienvenue__actions">
         <Bouton bloc onClick={() => setStep("creation")}>{t("Commencer")}</Bouton>
         {!sandbox && <Bouton variante="secondaire" bloc onClick={() => setStep("retrouver")}>{t("J'ai déjà un compte")}</Bouton>}
+        <Bouton variante="texte" onClick={openIntro}>{t("Revoir l'arrivée au port")}</Bouton>
       </div>
     </main>
   );

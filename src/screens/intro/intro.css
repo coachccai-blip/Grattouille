@@ -1,0 +1,93 @@
+/* La cinématique d'arrivée : la vidéo, plein écran, sur un fond de nuit profonde ; un grand
+   bouton de lecture tant qu'elle attend ; « Passer » en haut à droite. Transformations et
+   opacité seulement. */
+
+.moment--intro {
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  background: #06181E;
+}
+
+/* Elle n'a pas de rideau : la vidéo commence elle-même dans le noir. */
+.moment--intro::after { display: none; }
+
+.intro__video {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  background: #06181E;
+}
+
+/* Toute l'image se touche (pause, reprise). */
+.intro__toucher {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  color: var(--nuit);
+}
+
+.intro__lecture {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 88px;
+  height: 88px;
+  border-radius: 50%;
+  background: var(--mimosa);
+  box-shadow: 0 6px 0 var(--mimosa-fonce), 0 0 0 6px rgba(6, 24, 30, .45);
+  animation: intro-pose 320ms var(--rebond) both;
+}
+
+.intro__toucher:active .intro__lecture { transform: scale(.94); }
+
+@keyframes intro-pose {
+  from { opacity: 0; transform: scale(.6); }
+}
+
+/* « Regarder », sous le bouton, tant que rien n'a commencé. */
+.intro__titre {
+  position: absolute;
+  top: calc(50% + 60px);
+  z-index: 1;
+  margin: 0;
+  color: var(--ivoire);
+  font: 700 18px/24px var(--texte);
+  text-shadow: 0 2px 8px rgba(6, 24, 30, .8);
+  pointer-events: none;
+}
+
+.intro__passer {
+  position: absolute;
+  top: calc(var(--haut) + 12px);
+  right: 12px;
+  z-index: 2;
+  min-height: 44px;
+  padding: 0 18px;
+  border-radius: 99px;
+  background: rgba(6, 24, 30, .62);
+  color: var(--ivoire);
+  font: 700 16px/24px var(--texte);
+  box-shadow: inset 0 0 0 1px rgba(255, 247, 230, .35);
+}
+
+.intro__passer:active { transform: scale(.96); }
+
+.intro__erreur {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  gap: var(--e4);
+  width: min(100% - 32px, 340px);
+  text-align: center;
+  font: 500 16px/22px var(--texte);
+}
+
+.calme .intro__lecture { animation: none; }

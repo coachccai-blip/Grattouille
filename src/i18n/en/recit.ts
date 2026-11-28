@@ -11,6 +11,17 @@ export const EN_RECIT: Record<string, string> = {
     "Not a penny to your name, but luck scandalously on your side.",
   "Commencer": "Start",
   "J'ai déjà un compte": "I already have an account",
+  "Revoir l'arrivée au port": "Watch the arrival again",
+
+  // --- La cinématique d'arrivée (src/screens/intro/Intro.tsx)
+  "Arrivée à Grattouille-les-Bains": "Arriving in Grattouille-les-Bains",
+  "Un renard débarque du bateau du matin et trouve un ticket par terre.":
+    "A fox steps off the morning boat and finds a ticket on the ground.",
+  "Regarder": "Watch",
+  "Mettre en pause": "Pause",
+  "Passer": "Skip",
+  "La vidéo n'arrive pas. Vérifie ta connexion.": "The video won't load. Check your connection.",
+  "Continuer sans la vidéo": "Continue without the video",
 
   // --- Bienvenue : qui débarque ?
   "Qui débarque au port ?": "Who's stepping ashore?",

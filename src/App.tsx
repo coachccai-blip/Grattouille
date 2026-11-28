@@ -2,7 +2,7 @@
 
 import { lazy, Suspense, useEffect, useLayoutEffect, type ComponentType } from "react";
 import { hasTabs, nav, resolveScreens, screenKey, tabOf, useNav, type Screen } from "./app/nav";
-import { boot, closeTrueEnding, isCalm, openTrueEnding, toast, trueEndingDue, useGame } from "./app/store";
+import { boot, closeIntro, closeTrueEnding, isCalm, openTrueEnding, toast, trueEndingDue, useGame } from "./app/store";
 import { Icon } from "./art/icons";
 import { ArtDefs } from "./art/kit";
 import { installGestes } from "./fx/gestes";
@@ -66,6 +66,18 @@ const VraieFin = lazy(() => ouAbsent(import("./screens/moments/VraieFin")));
 const Semis = lazy(() => ouAbsent(import("./screens/semis")));
 // Les Souvenirs aussi : les deux fins à revoir, et l'histoire de chaque hôte battu trois fois.
 const Souvenirs = lazy(() => ouAbsent(import("./screens/souvenirs")));
+/** La cinématique d'arrivée n'est pas arrivée (une mise à jour, plus de réseau) : on la referme, et on continue. */
+function IntroAbsente() {
+  useEffect(() => {
+    closeIntro();
+    toast(t("La vidéo n'arrive pas. Vérifie ta connexion."), "erreur");
+  }, []);
+  return null;
+}
+
+// La cinématique d'arrivée (une vidéo) : son lecteur n'arrive qu'avec elle.
+const Intro = lazy<ComponentType>(() => import("./screens/intro/Intro").catch(() => ({ default: IntroAbsente })));
+
 // L'Agence Carpe Diem de même : ses trente expériences de vie n'arrivent qu'en poussant sa porte.
 const Agence = lazy(() => ouAbsent(import("./screens/agence")));
 
@@ -120,6 +132,7 @@ function Jeu() {
   const opening = useGame((s) => s.openings[0]);
   const ending = useGame((s) => s.ending);
   const trueEnding = useGame((s) => s.trueEnding);
+  const intro = useGame((s) => s.intro);
   const due = useGame(trueEndingDue);
   const sandbox = useGame((s) => s.sandbox);
   const { base, baseIndex, sheets } = resolveScreens(stack, index);
@@ -159,7 +172,7 @@ function Jeu() {
   return (
     <>
       {/* Derrière un grand moment (accueil, ouverture d'un lieu, générique), l'écran ne répond plus. */}
-      <div className="jeu__fond" inert={moment || trueEnding}>
+      <div className="jeu__fond" inert={moment || trueEnding || intro}>
         <ScreenView key={key} screen={base} />
         {tabs && <Onglets actif={tabOf(base)} />}
         {sheets.map((sheet, i) => <ScreenView key={screenKey(sheet, baseIndex + 1 + i)} screen={sheet} />)}
@@ -231,6 +244,7 @@ function Paysage() {
 
 export function App() {
   const phase = useGame((s) => s.phase);
+  const intro = useGame((s) => s.intro);
   const calm = useGame(isCalm);
   const planche = new URLSearchParams(window.location.search).has("planche");
 
@@ -256,8 +270,11 @@ export function App() {
       <ArtDefs />
       {phase === "amorce" && <Amorce />}
       {phase === "panne" && <Panne />}
-      {phase === "bienvenue" && <Bienvenue />}
+      {/* Sous la cinématique d'arrivée, l'accueil attend, inerte. */}
+      {phase === "bienvenue" && <div className="jeu__fond" inert={intro}><Bienvenue /></div>}
       {phase === "jeu" && <Jeu />}
+      {/* La cinématique d'arrivée, par-dessus tout : avant le compte, ou revue depuis les Souvenirs. */}
+      {intro && (phase === "bienvenue" || phase === "jeu") && <Suspense fallback={null}><Intro /></Suspense>}
       {/* Hors du jeu aussi, un message doit pouvoir s'afficher (compte supprimé, compte inconnu). */}
       {phase !== "jeu" && <Message onglets={false} />}
       <Paysage />

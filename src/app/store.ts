@@ -64,6 +64,8 @@ interface GameState {
   welcome: boolean;
   /** La vraie fin, « Huit as de cœur », est à l'écran. */
   trueEnding: boolean;
+  /** La cinématique d'arrivée (la vidéo d'introduction) est à l'écran. */
+  intro: boolean;
   /** Le générique à l'écran est un souvenir, revu depuis les Souvenirs : il ne dit rien au serveur et ne sème rien. */
   replay: boolean;
   /** Bac à sable : les histoires des hôtes déjà regardées, en mémoire seulement (ailleurs : `settings.histoires`). */
@@ -99,6 +101,7 @@ export const useGame = create<GameState>(() => ({
   ending: false,
   welcome: false,
   trueEnding: false,
+  intro: false,
   replay: false,
   sandboxStories: DEFAULT_SETTINGS.histoires,
   countMs: 800,
@@ -152,8 +155,8 @@ export function isCalm(s: Pick<GameState, "settings" | "systemCalm">): boolean {
 }
 
 /** Vrai tant qu'un grand moment (accueil, ouverture d'un lieu, générique) couvre le jeu : l'écran du dessous se tait. */
-export function isCovered(s: Pick<GameState, "welcome" | "ending" | "openings"> & Partial<Pick<GameState, "trueEnding">>): boolean {
-  return s.welcome || s.ending || s.trueEnding === true || s.openings.length > 0;
+export function isCovered(s: Pick<GameState, "welcome" | "ending" | "openings"> & Partial<Pick<GameState, "trueEnding" | "intro">>): boolean {
+  return s.welcome || s.ending || s.trueEnding === true || s.intro === true || s.openings.length > 0;
 }
 
 type FoundView = Pick<GameState, "player" | "revealed" | "luckyAt">;
@@ -525,6 +528,21 @@ export async function deleteAccount(): Promise<void> {
   setHapticsEnabled(settings.vibrations);
   set({ auth: null, player: null, revealed: [], phase: "bienvenue", settings, openings: [], ending: false, welcome: false });
   toast(t("Ton compte est supprimé. Il ne reste rien sur cet appareil."));
+}
+
+/**
+ * La cinématique d'arrivée : le renard débarque du bateau du matin et trouve son premier
+ * ticket (public/intro.mp4). Proposée d'elle-même à la première visite, avant de créer son
+ * compte ; ensuite, depuis l'écran d'accueil ou les Souvenirs. Elle ne dit rien au serveur.
+ */
+export function openIntro(): void {
+  if (!get().intro) set({ intro: true });
+}
+
+/** La cinématique se referme (vue jusqu'au bout, ou passée) : elle ne se proposera plus d'elle-même. */
+export function closeIntro(): void {
+  set({ intro: false });
+  if (!get().settings.intro) patchSettings({ intro: true });
 }
 
 export function patchSettings(change: Partial<Settings>): void {

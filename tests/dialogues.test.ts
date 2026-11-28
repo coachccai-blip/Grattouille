@@ -597,9 +597,11 @@ describe("Piou guide toute la partie", () => {
 });
 
 // ---------------------------------------------------------------------------
-// Les écrans du récit : Bienvenue, grands moments, Domaine.
+// Les écrans du récit : Bienvenue, la cinématique d'arrivée, grands moments, Domaine.
 
-const ECRANS = ["src/screens/bienvenue/Bienvenue.tsx", "src/screens/moments/Moments.tsx", "src/screens/domaine/Domaine.tsx"];
+const ECRANS = [
+  "src/screens/bienvenue/Bienvenue.tsx", "src/screens/intro/Intro.tsx", "src/screens/moments/Moments.tsx", "src/screens/domaine/Domaine.tsx",
+];
 const lire = (chemin: string) => readFileSync(fileURLToPath(new URL(`../${chemin}`, import.meta.url)), "utf8");
 
 /** Les phrases passées à `t()` dans un fichier source. */

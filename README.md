@@ -27,6 +27,9 @@ scène animée. Quarante-deux **trophées** jalonnent le tout ; leur section, ou
 le Domaine, range côte à côte les médailles, les Souvenirs et l'**album photo** des
 expériences vécues : une carte postale par voyage, le joueur dedans.
 
+Une **cinématique d'arrivée** (une vidéo) ouvre le jeu à la première visite, avant la
+création du compte ; elle se revoit depuis l'accueil et dans les Souvenirs.
+
 Le jeu se joue en français ou en anglais (Réglages, ou l'écran de bienvenue), avec le son,
 une musique d'ambiance par lieu et des animations partout, que les réglages permettent de
 couper.
